@@ -20,6 +20,25 @@ namespace QuanLyNganHang.Forms
         {
             this.taiKhoan = taiKhoan;
 
+            ToolStripMenuItem mnuDoiMatKhau = new ToolStripMenuItem("Đổi mật khẩu");
+            mnuDoiMatKhau.Click += mnuDoiMatKhau_Click;
+            mnuHeThong.DropDownItems.Add(new ToolStripSeparator());
+            mnuHeThong.DropDownItems.Add(mnuDoiMatKhau);
+
+            ToolStripMenuItem mnuQuanTri = new ToolStripMenuItem("Quản trị");
+            ToolStripMenuItem mnuQuanLyNguoiDung = new ToolStripMenuItem("Quản lý người dùng");
+            ToolStripMenuItem mnuBaoCao = new ToolStripMenuItem("Báo cáo hệ thống");
+            mnuQuanLyNguoiDung.Click += mnuQuanLyNguoiDung_Click;
+            mnuBaoCao.Click += mnuBaoCao_Click;
+            mnuQuanTri.DropDownItems.Add(mnuQuanLyNguoiDung);
+            mnuQuanTri.DropDownItems.Add(mnuBaoCao);
+            mnuQuanTri.Visible = taiKhoan.LaAdmin;
+            menuStrip.Items.Add(mnuQuanTri);
+
+            ToolStripMenuItem mnuSaoKe = new ToolStripMenuItem("Sao kê tài khoản");
+            mnuSaoKe.Click += mnuSaoKe_Click;
+            menuStrip.Items.Add(mnuSaoKe);
+
             string hoTen = string.IsNullOrWhiteSpace(taiKhoan.HoTen)
                 ? taiKhoan.Username : taiKhoan.HoTen;
 
@@ -91,6 +110,30 @@ namespace QuanLyNganHang.Forms
 
             DangXuat = true;
             Close();
+        }
+
+        private void mnuDoiMatKhau_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmDoiMatKhau(taiKhoan))
+                frm.ShowDialog(this);
+        }
+
+        private void mnuQuanLyNguoiDung_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmQuanLyTaiKhoan(taiKhoan))
+                frm.ShowDialog(this);
+        }
+
+        private void mnuBaoCao_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmBaoCao(taiKhoan))
+                frm.ShowDialog(this);
+        }
+
+        private void mnuSaoKe_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmSaoKe(taiKhoan))
+                frm.ShowDialog(this);
         }
 
         private void mnuGioiThieu_Click(object sender, EventArgs e)

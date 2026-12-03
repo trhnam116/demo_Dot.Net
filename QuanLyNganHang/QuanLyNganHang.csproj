@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -38,6 +38,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DAL\GiaoDichDAL.cs" />
+    <Compile Include="DAL\BaoCaoDAL.cs" />
     <Compile Include="Entities\Giaodich.cs" />
     <Compile Include="Forms\frmChuyenKhoan.cs">
       <SubType>Form</SubType>
@@ -91,6 +92,18 @@
     </Compile>
     <Compile Include="Forms\frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmBaoCao.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDoiMatKhau.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmQuanLyTaiKhoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSaoKe.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="QLKH&amp;TKNH\DAL\TKNH.cs" />
     <Compile Include="QLKH&amp;TKNH\Forms\frmMoTaiKhoan.cs">

@@ -46,6 +46,10 @@ Chuỗi kết nối nằm trong `App.config` (không viết cứng trong mã). M
 - **Đăng nhập:** tham số hóa, khóa 30 giây sau 3 lần sai.
 - **Đăng ký:** tự sinh mã `TKxxx`, kiểm tra trùng username/email, vai trò luôn `NhanVien`.
 - **Quản lý khách hàng và tài khoản ngân hàng:** danh sách, thêm/sửa, khóa/mở khóa; danh sách tự tải khi mở màn hình.
+- **Quản trị tài khoản người dùng:** Admin thêm/sửa/xóa tài khoản Admin/Nhân viên và đặt lại mật khẩu; không cho xóa Admin cuối cùng hoặc tự xóa tài khoản đang đăng nhập.
+- **Đổi mật khẩu:** mọi vai trò đổi mật khẩu sau khi xác nhận mật khẩu hiện tại; mật khẩu mới tiếp tục được lưu dưới dạng SHA-256.
+- **Báo cáo hệ thống:** tổng số khách hàng, số tài khoản, tổng số dư và số lượng/số dư theo loại tài khoản.
+- **Sao kê:** lọc giao dịch theo tài khoản, khoảng ngày và dòng tiền vào/ra; khách hàng chỉ xem được tài khoản thuộc về mình.
 - **Màn hình chính (MDI):** MenuStrip (Hệ thống, Cửa sổ, Trợ giúp), StatusStrip
   (người dùng, tên CSDL, đồng hồ). Sẵn sàng mở các form nghiệp vụ dạng MDI child.
 
